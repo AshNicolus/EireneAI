@@ -4,8 +4,6 @@ import argparse
 import os
 import sys
 
-# When running scripts via `python src/train.py`, the `src/` package may not be on
-# sys.path. Ensure the repo root is available so `import src.*` works.
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
@@ -33,7 +31,6 @@ def train(
 
     preprocessor = build_preprocessing_pipeline(text_col=text_col)
 
-    # Train emotional state classifier
     if emotion_col not in df.columns:
         raise ValueError(f"Expected column '{emotion_col}' for emotional_state training")
     df_emotion = df[df[emotion_col].notna()].copy()
@@ -43,7 +40,6 @@ def train(
     emotion_pipeline = train_emotional_state_model(preprocessor, X_emotion, y_emotion)
     save_model(emotion_pipeline, emotion_model_path)
 
-    # Train intensity classifier
     if intensity_col not in df.columns:
         raise ValueError(f"Expected column '{intensity_col}' for intensity training")
     df_intensity = df[df[intensity_col].notna()].copy()
