@@ -7,7 +7,6 @@ def estimate_uncertainty(probs):
     """Estimate uncertainty as 1 - max probability per sample."""
     probs = np.asarray(probs)
     if probs.ndim == 1:
-        # binary classifier returns single probability
         probs = np.vstack([1 - probs, probs]).T
 
     max_proba = np.max(probs, axis=1)
